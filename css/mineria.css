@@ -1,0 +1,48 @@
+/* ============ MINERÍA · "Alta visibilidad" ============ */
+:root{--accent:#FF6A00}
+.only-touch{display:none;color:var(--neon)}
+@media (hover:none){.only-touch{display:inline}}
+.m-hero .phero-media video{filter:brightness(.55) saturate(1.15) contrast(1.1)}
+#beams{mix-blend-mode:screen;opacity:.95}
+.m-hero .kicker::before{background:var(--orange)}
+.m-hero .t-title{color:var(--snow);text-shadow:0 0 60px rgba(255,106,0,.35)}
+.lit{animation:ignite 2.6s .6s cubic-bezier(.3,0,.2,1) both}
+@keyframes ignite{0%{filter:brightness(.05) saturate(.1) drop-shadow(0 0 0 rgba(255,106,0,0))}35%{filter:brightness(.2) saturate(.3) drop-shadow(0 0 0 rgba(255,106,0,0))}55%{filter:brightness(1.7) saturate(1.3) drop-shadow(0 0 60px rgba(255,160,40,.9))}70%{filter:brightness(.6) saturate(.8) drop-shadow(0 0 10px rgba(255,106,0,.2))}100%{filter:brightness(1.04) saturate(1.1) drop-shadow(0 30px 60px rgba(0,0,0,.65)) drop-shadow(0 0 40px rgba(255,106,0,.35))}}
+
+/* linterna */
+.lantern{position:relative}
+.cat{position:relative;display:grid;grid-template-columns:repeat(2,1fr);gap:var(--s2);align-items:start}
+@media (min-width:900px){.cat{grid-template-columns:repeat(3,1fr);gap:var(--s3)}}
+.dark{position:absolute;inset:-12px;z-index:6;pointer-events:none;
+  background:radial-gradient(circle var(--lr,230px) at var(--lx,50%) var(--ly,25%),rgba(3,4,6,0) 0,rgba(3,4,6,.08) 38%,rgba(3,4,6,.94) 100%)}
+.dark::after{content:"";position:absolute;inset:0;mix-blend-mode:overlay;background:radial-gradient(circle calc(var(--lr,230px)*.75) at var(--lx,50%) var(--ly,25%),rgba(255,235,200,.55),rgba(255,235,200,0) 70%)}
+.card{position:relative;display:grid;gap:var(--s1);transform-style:preserve-3d;will-change:transform}
+.card h3{font:400 clamp(1.3rem,2vw,1.7rem)/1.05 var(--f-display);text-transform:uppercase;margin-top:var(--s1)}
+.card p{color:var(--muted);font-size:.9rem}
+.card-ph{position:relative;overflow:hidden;border:1px solid var(--line)}
+.sheen{position:absolute;inset:0;pointer-events:none;mix-blend-mode:overlay;background:linear-gradient(105deg,transparent 38%,rgba(255,255,255,.95) 50%,transparent 62%);background-size:260% 100%;background-position:160% 0;animation:sheen 3.4s var(--ease-io) infinite}
+.card:nth-child(2n) .sheen{animation-delay:.9s}.card:nth-child(3n) .sheen{animation-delay:1.7s}
+@keyframes sheen{0%{background-position:160% 0}55%,100%{background-position:-60% 0}}
+
+/* antes / después */
+.ba-box{--p:50%;position:relative;max-width:560px;margin-inline:auto;aspect-ratio:3/4;touch-action:pan-y;user-select:none;border:1px solid var(--line);overflow:hidden;background:#000}
+.ba-layer{position:absolute;inset:0}
+.ba-layer .ph{height:100%;aspect-ratio:auto;width:100%}
+.ba-before{clip-path:inset(0 calc(100% - var(--p)) 0 0)}
+.ba-tag{position:absolute;top:12px;padding:6px 10px;background:rgba(11,13,16,.75);font:800 .64rem var(--f-label);letter-spacing:.14em;text-transform:uppercase}
+.ba-before .ba-tag{left:12px}.ba-after .ba-tag{right:12px;background:var(--orange);color:#111}
+.ba-handle{position:absolute;top:0;bottom:0;left:var(--p);width:2px;background:#fff;pointer-events:none;box-shadow:0 0 14px rgba(255,255,255,.6)}
+.ba-handle span{position:absolute;top:50%;left:50%;width:48px;height:48px;margin:-24px;border-radius:50%;background:var(--orange);display:grid;place-items:center}
+.ba-handle span::before{content:"◀ ▶";font-size:.55rem;letter-spacing:2px;color:#111}
+.ba-range{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize}
+.ba-range:focus-visible+*{outline:2px solid var(--neon)}
+
+/* reels */
+.reel-grid{display:grid;gap:var(--s3);grid-template-columns:1fr}
+@media (min-width:700px){.reel-grid{grid-template-columns:1fr 1fr}}
+@media (min-width:1100px){.reel-grid{grid-template-columns:1fr 1fr .9fr;align-items:center}}
+.reel-list{display:grid;gap:var(--s2);align-content:center}
+@media (max-width:1099px){.reel-list{grid-column:1/-1;grid-template-columns:repeat(2,1fr)}}
+.reel-list li{display:grid;grid-template-columns:auto 1fr;gap:var(--s2);align-items:baseline;padding:var(--s2) 0;border-top:1px solid var(--line)}
+.reel-list b{font:400 1.8rem var(--f-display);color:var(--orange)}
+.reel-list span{color:var(--muted)}

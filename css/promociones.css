@@ -1,0 +1,49 @@
+/* ============ PROMOCIONES · "Tu grupo, tu casaca" ============ */
+:root{--accent:#E8FF1A}
+.btn{--bg:var(--red)}
+.pr-hero{min-height:78vh;min-height:78svh;display:grid;align-content:center;justify-items:start;gap:var(--s3);padding-top:calc(var(--nav-h) + var(--s6));padding-bottom:var(--s6);background:radial-gradient(60% 70% at 85% 30%,rgba(232,255,26,.1),transparent 70%)}
+.pr-hero .t-title{max-width:10ch;text-shadow:0 0 60px rgba(232,255,26,.18)}
+.kicker::before{background:var(--neon)}
+/* muro */
+.wall{display:grid;grid-template-columns:repeat(2,1fr);gap:var(--s3) var(--s2);align-items:start}
+@media (min-width:800px){.wall{grid-template-columns:repeat(3,1fr);gap:var(--s5) var(--s3)}}
+@media (min-width:1200px){.wall{grid-template-columns:repeat(5,1fr)}}
+.mem{background:#f4f7fa;padding:10px 10px 14px;transform:rotate(var(--r));box-shadow:0 18px 40px rgba(0,0,0,.5);transition:transform .6s var(--ease),box-shadow .4s;color:#111}
+.mem:hover{transform:rotate(0) scale(1.04);z-index:2;box-shadow:0 26px 60px rgba(0,0,0,.65)}
+.mem figcaption{padding-top:10px;font:800 .62rem var(--f-label);letter-spacing:.12em;text-transform:uppercase;color:#333}
+/* lupa */
+.lupas{display:grid;gap:var(--s3);grid-template-columns:1fr}
+@media (min-width:800px){.lupas{grid-template-columns:repeat(2,1fr)}}
+.lupa{position:relative;overflow:hidden;border:1px solid var(--line);touch-action:pan-y;max-width:640px;margin-inline:auto;width:100%}
+.lens{position:absolute;left:0;top:0;width:190px;height:190px;border-radius:50%;pointer-events:none;border:3px solid var(--neon);box-shadow:0 0 0 6px rgba(0,0,0,.35),0 20px 40px rgba(0,0,0,.6);background:#000 no-repeat;opacity:0;transform:scale(.6);transition:opacity .3s,transform .4s var(--ease);z-index:5}
+.lupa.is-on .lens{opacity:1;transform:scale(1)}
+/* corporativas */
+.corp-grid{display:grid;gap:var(--s5)}
+@media (min-width:900px){.corp-grid{grid-template-columns:1.2fr 1fr;gap:var(--s7)}}
+/* cotizador */
+.cot{position:relative;max-width:860px;border:1px solid var(--line);background:linear-gradient(160deg,rgba(28,32,39,.9),rgba(11,13,16,.9));padding:var(--s4);min-height:360px;overflow:hidden}
+@media (min-width:700px){.cot{padding:var(--s6)}}
+.cot-dots{display:flex;gap:8px;margin-bottom:var(--s4)}
+.cot-dots i{flex:1;height:3px;background:var(--line);transition:background .5s}
+.cot-dots i.on{background:var(--neon)}
+.cot-step{display:none;gap:var(--s3)}
+.cot-step.is-on{display:grid}
+.cot-step h3{font:400 clamp(1.5rem,3vw,2.4rem)/1 var(--f-display);text-transform:uppercase}
+.opts{display:grid;gap:var(--s1);grid-template-columns:1fr}
+@media (min-width:600px){.opts{grid-template-columns:repeat(2,1fr)}}
+.opt{min-height:60px;padding:0 var(--s3);text-align:left;border:1px solid var(--line);font:800 .78rem var(--f-label);font-stretch:112%;letter-spacing:.12em;text-transform:uppercase;transition:background .4s,color .4s,border-color .4s,transform .4s var(--ease)}
+.opt:hover{border-color:var(--neon);transform:translateX(6px)}
+.opt.is-pick{background:var(--neon);color:#111;border-color:var(--neon)}
+.qty{display:flex;align-items:baseline;gap:var(--s2)}
+.qty output{font:400 clamp(4rem,12vw,8rem)/.9 var(--f-display);color:var(--neon)}
+.range{-webkit-appearance:none;appearance:none;width:100%;height:6px;background:var(--line);outline-offset:8px;border-radius:3px}
+.range::-webkit-slider-thumb{-webkit-appearance:none;width:32px;height:32px;border-radius:50%;background:var(--neon);border:0;box-shadow:0 0 20px rgba(232,255,26,.6)}
+.range::-moz-range-thumb{width:32px;height:32px;border-radius:50%;background:var(--neon);border:0}
+.cot-next{justify-self:start}
+.cot-msg{margin:0;padding:var(--s3);border-left:3px solid var(--neon);background:rgba(244,247,250,.05);color:var(--snow);font-size:1.05rem;line-height:1.6}
+/* testimonios */
+.tests{display:grid;gap:var(--s3);grid-template-columns:1fr}
+@media (min-width:900px){.tests{grid-template-columns:repeat(3,1fr)}}
+.test{margin:0;padding:var(--s4);border:1px dashed rgba(232,255,26,.5);display:grid;gap:var(--s3);min-height:200px;align-content:space-between}
+.test blockquote{margin:0}
+.test figcaption{color:var(--muted);font-size:.9rem}
